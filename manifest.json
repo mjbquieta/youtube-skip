@@ -5,10 +5,20 @@
   "description": "Skip YouTube ads and sponsored content for now.",
   "permissions": ["activeTab", "scripting"],
   "host_permissions": ["https://www.youtube.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/watch*"],
-      "js": ["content.js"]
+      "js": [
+        "utils/density.js",
+        "utils/sponsor.js",
+        "utils/transcript.js",
+        "ui/overlay.js",
+        "content.js"
+      ],
+      "css": ["ui/style.css"]
     }
   ]
 }

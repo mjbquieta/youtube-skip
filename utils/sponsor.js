@@ -6,7 +6,7 @@ const sponsorList = [
   "affiliate",
 ];
 
-export function isSponsor(text) {
+function isSponsor(text) {
   const lowerText = text.toLowerCase();
   return sponsorList.some((keyword) => lowerText.includes(keyword));
 }

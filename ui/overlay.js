@@ -1,13 +1,16 @@
-const panel = document.createElement("div");
-panel.innerHTML = `
-  <div>
-    <h3>Smart Stats</h3>
-    <p>Fluff Score: 32%</p>
-  </div>
-`;
+function createOverlay(results) {
+  const sponsorCount = results.filter((r) => r.isSponsor).length;
+  const avgDensity = results.reduce((sum, r) => sum + r.density, 0) / results.length;
+  const fluffScore = Math.round((1 - avgDensity) * 100);
 
-panel.style.position = "fixed";
-panel.style.right = "20px";
-panel.style.top = "100px";
-panel.style.zIndex = 9999;
-document.body.appendChild(panel);
+  const panel = document.createElement("div");
+  panel.id = "yt-skip-overlay";
+  panel.innerHTML = `
+    <h3>Smart Stats</h3>
+    <p>Segments: ${results.length}</p>
+    <p>Sponsor segments: ${sponsorCount}</p>
+    <p>Fluff Score: ${fluffScore}%</p>
+  `;
+
+  document.body.appendChild(panel);
+}
